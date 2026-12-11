@@ -32,7 +32,7 @@ The build output goes to `target/` (runnable jar, `lib/` dependencies and, via l
 ## Running
 
 ```
-java -jar target/rachota-2.7.jar
+java -jar target/rachota.jar
 ```
 
 Settings (`settings.cfg`) and diary data (`diary_*.xml`, `db/`) are stored next to the application and are intentionally not part of this repository.

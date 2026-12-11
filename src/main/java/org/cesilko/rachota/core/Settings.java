@@ -220,7 +220,6 @@ public class Settings {
             Iterator iterator = keys.iterator();
             while (iterator.hasNext()) {
                 String key = (String) iterator.next();
-                if (key.equals("userDir")) continue;
                 writer.write(key + " = " + settings.getSetting(key));
                 writer.newLine();
             }
@@ -247,7 +246,9 @@ public class Settings {
             while (reader.ready()) {
                 String data = reader.readLine();
                 int delimiterPosition = data.indexOf("=");
-                String key = data.substring(0, delimiterPosition - 1);
+                if (delimiterPosition < 1) continue; // Skip blank or malformed lines.
+                String key = data.substring(0, delimiterPosition).trim();
+                if (key.length() == 0) continue;
                 String value = data.substring(delimiterPosition + 1).trim();
                 if (value.equals("true") | value.equals("false"))
                     settings.setSetting(key, new Boolean(value));

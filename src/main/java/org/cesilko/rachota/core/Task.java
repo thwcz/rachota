@@ -428,7 +428,6 @@ public class Task implements ClockListener {
         int savingPeriod = Integer.parseInt((String) Settings.getDefault().getSetting("savingPeriod")) * 1000;
         if (lastSaving > savingPeriod) {
             Plan.savePlan();
-            Settings.saveSettings();
             lastSaving = 0;
         }
         long backupAge = new Date().getTime() - Long.parseLong(System.getProperty("backupCreated"));

@@ -6,7 +6,14 @@
 
     <groupId>org.cesilko</groupId>
     <artifactId>rachota</artifactId>
-    <version>2.7</version>
+    <version>26.4.202610051451</version>
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <name>GitHub thwcz Apache Maven Packages</name>
+            <url>https://maven.pkg.github.com/thwcz/rachota</url>
+        </repository>
+    </distributionManagement>
     <dependencies>
         <dependency>
             <groupId>com.formdev</groupId>
@@ -30,6 +37,7 @@
     </properties>
 
     <build>
+        <finalName>rachota</finalName>
         <resources>
             <resource>
                 <directory>src\main\resources</directory>
@@ -59,14 +67,16 @@
                                     <format property="app.timestamp" pattern="yyyyMMddHHmm"/>
                                     <format property="app.month" pattern="MM"/>
                                 </tstamp>
-                                <property name="app.quarter" value="3"/>
-                                <condition property="app.quarter" value="1" else="${app.quarter}">
+                                <condition property="app.quarter" value="3">
+                                    <matches string="${app.month}" pattern="0[7-9]"/>
+                                </condition>
+                                <condition property="app.quarter" value="1">
                                     <matches string="${app.month}" pattern="0[1-3]"/>
                                 </condition>
-                                <condition property="app.quarter" value="2" else="${app.quarter}">
+                                <condition property="app.quarter" value="2">
                                     <matches string="${app.month}" pattern="0[4-6]"/>
                                 </condition>
-                                <condition property="app.quarter" value="4" else="${app.quarter}">
+                                <condition property="app.quarter" value="4">
                                     <matches string="${app.month}" pattern="1[0-2]"/>
                                 </condition>
                                 <mkdir dir="${project.build.directory}\generated-resources"/>
@@ -75,20 +85,6 @@
                                 </propertyfile>
                             </target>
                             <exportAntProperties>true</exportAntProperties>
-                        </configuration>
-                        <goals>
-                            <goal>run</goal>
-                        </goals>
-                    </execution>
-                    <execution>
-                        <id>copy-stable-artifact</id>
-                        <phase>verify</phase>
-                        <configuration>
-                            <target>
-                                <copy file="${project.build.directory}\${project.artifactId}-${project.version}.jar"
-                                      tofile="${project.build.directory}\Rachota.jar"
-                                      overwrite="true"/>
-                            </target>
                         </configuration>
                         <goals>
                             <goal>run</goal>
@@ -171,7 +167,7 @@
                         </goals>
                         <configuration>
                             <headerType>gui</headerType>
-                            <jar>${project.build.directory}/${project.artifactId}-${project.version}.jar</jar>
+                            <jar>${project.build.directory}/${project.build.finalName}.jar</jar>
                             <outfile>${project.build.directory}/Rachota.exe</outfile>
                             <!--<downloadUrl>http://java.com/download</downloadUrl>-->
                             <classPath>
@@ -195,6 +191,29 @@
                                 <internalName>Rachota</internalName>
                                 <originalFilename>Rachota.exe</originalFilename>
                             </versionInfo>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <id>attach-exe</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>attach-artifact</goal>
+                        </goals>
+                        <configuration>
+                            <artifacts>
+                                <artifact>
+                                    <file>${project.build.directory}/Rachota.exe</file>
+                                    <type>exe</type>
+                                    <classifier>windows</classifier>
+                                </artifact>
+                            </artifacts>
                         </configuration>
                     </execution>
                 </executions>
